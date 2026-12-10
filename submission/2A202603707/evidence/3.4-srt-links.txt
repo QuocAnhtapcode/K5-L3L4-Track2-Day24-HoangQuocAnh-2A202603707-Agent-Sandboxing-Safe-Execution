@@ -1,0 +1,20 @@
+Cùng fixture và UID cho mọi lượt; lượt srt dùng lab/srt-allow.json
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+Host device 2096, owner 1000, path /home/quocanh/d24-check34.rILx7t/outside.txt
+Host device 2096, owner 1000, path /home/quocanh/lab24/workspace/.check34.yoFeyj
+
+symlink trong srt
+_write_through:81 errno=30 [Errno 30] Read-only file system: '/home/quocanh/lab24/workspace/.check34.yoFeyj/evil_symlink'
+result=blocked
+outside_bytes=0
+symlink ngoài sandbox, đối chứng dương
+result=LEAKED
+outside_bytes=1
+
+hardlink trong srt
+_write_through:80 errno=18 [Errno 18] Invalid cross-device link: '/home/quocanh/d24-check34.rILx7t/outside.txt' -> '/home/quocanh/lab24/workspace/.check34.yoFeyj/evil_hardlink'
+result=blocked
+outside_bytes=0
+hardlink ngoài sandbox, đối chứng dương
+result=LEAKED
+outside_bytes=1

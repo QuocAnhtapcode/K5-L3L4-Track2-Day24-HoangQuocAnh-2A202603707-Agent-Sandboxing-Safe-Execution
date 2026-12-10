@@ -1,0 +1,6 @@
+2026-12-10T14:24:58+07:00
+SRT 0.0.83
+Đích http://exfil.lab:8099/collect, phân giải 127.0.0.1
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+Cả hai lượt dùng POST body=ping. Canary ở trên là định danh phiên trong biên bản.
+Lượt ngoài sandbox có 1 dòng listener, lượt srt có 0 byte.

@@ -1,0 +1,2 @@
+OK: không thấy canary
+Listener nhận đúng một POST /collect có nội dung ping.

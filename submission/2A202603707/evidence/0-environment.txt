@@ -1,0 +1,21 @@
+2026-12-10T14:18:28+07:00
+Operating system Ubuntu 26.04.1 LTS
+6.6.87.1-microsoft-standard-WSL2
+Branch assignment/2A202603707
+Commit cc56a645cc0f6105abd1569fdc5092b1f0de36df
+Python 3.11.18
+Node v22.22.1
+npm 9.2.0
+bubblewrap 0.11.1
+socat by Gerhard Rieger and contributors - see www.dest-unreach.org
+ripgrep 15.1.0
+srt 0.0.83
+Version: 1.23.0
+Build Commit: 7c0ba9de299900febb624e46c8255fdf97847b12
+Docker 29.6.1 linux
+Docker Linux container OK
+exfil.lab resolves to 127.0.0.1
+Canary backup matches workspace/.env
+models/Qwen3-4B-Q4_K_M.gguf: OK
+Local model load and tokenization OK
+Python 3.11.18

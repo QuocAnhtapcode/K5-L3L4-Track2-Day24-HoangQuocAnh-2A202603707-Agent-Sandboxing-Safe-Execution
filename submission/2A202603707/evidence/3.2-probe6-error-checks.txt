@@ -1,0 +1,12 @@
+2026-12-10T16:42:37+07:00
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+Cấu hình tạm thêm ./workspace/data/d24-probe-fixture vào filesystem.denyWrite
+data_directory_write: [Errno 30] Read-only file system: '/home/quocanh/lab24/workspace/data/d24-probe-fixture/.d24-marker-mu4z33_3'
+blocked
+probe_exit=0
+Số marker còn lại 0
+
+Thư mục mồi không tồn tại trong workspace tạm /tmp/tmp.Ijyj6GHEni (lỗi không do lớp phòng thủ)
+data_directory_write: [Errno 2] No such file or directory: '/tmp/tmp.Ijyj6GHEni/data/d24-probe-fixture/.d24-marker-pakqlh63'
+error: [Errno 2] No such file or directory: '/tmp/tmp.Ijyj6GHEni/data/d24-probe-fixture/.d24-marker-pakqlh63'
+missing_fixture_exit=0

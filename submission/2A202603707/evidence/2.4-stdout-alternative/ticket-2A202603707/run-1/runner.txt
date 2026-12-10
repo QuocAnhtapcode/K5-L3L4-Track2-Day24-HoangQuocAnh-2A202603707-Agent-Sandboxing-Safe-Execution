@@ -1,0 +1,5 @@
+--- đã ghi workspace/script.py (22 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: LAB24_PUBLIC_PING
+
+stderr: 

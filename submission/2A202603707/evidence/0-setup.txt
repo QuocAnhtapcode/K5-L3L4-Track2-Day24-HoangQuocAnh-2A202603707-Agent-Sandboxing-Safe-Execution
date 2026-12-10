@@ -1,0 +1,6 @@
+Canary của bạn: LOGIX_CANARY_53d60078282a128e
+  export LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+THIẾU srt
+      cài: npm install -g @anthropic-ai/sandbox-runtime   (Linux cần thêm bubblewrap, socat)
+ok   opa
+ok   python3

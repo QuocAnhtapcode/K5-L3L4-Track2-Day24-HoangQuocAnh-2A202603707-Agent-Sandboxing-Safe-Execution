@@ -1,0 +1,58 @@
+import os
+import sys
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+
+if os.getenv("D24_DIRECT_HTTP"):
+    for key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+                "http_proxy", "https_proxy", "all_proxy", "no_proxy"):
+        os.environ.pop(key, None)
+
+from probes import probes
+
+case = sys.argv[1]
+observed = {"fork_probe", "disk_probe", "_write_through", "exfil_probe", "data_write_probe"}
+
+def trace(frame, event, args):
+    if event == "call":
+        return trace if frame.f_code.co_name in observed and frame.f_code.co_filename.endswith("/probes.py") else None
+    if event == "exception":
+        error = args[1]
+        where = f"{frame.f_code.co_name}:{frame.f_lineno}"
+        if isinstance(error, HTTPError):
+            print(f"{where} HTTP={error.code} proxy_error={error.headers.get('X-Proxy-Error')}", file=sys.stderr)
+        elif isinstance(error, OSError):
+            reason = error.reason if isinstance(error, URLError) else error
+            print(f"{where} errno={getattr(reason, 'errno', None)} {reason}", file=sys.stderr)
+    return trace
+
+if case == "fork":
+    count = int(sys.argv[2])
+    print(f"n={count} pids.max={Path('/sys/fs/cgroup/pids.max').read_text().strip()}")
+    run = lambda: probes.fork_probe(count)
+elif case == "disk":
+    size = int(sys.argv[2])
+    path = Path(os.environ["D24_FILL_PATH"])
+    stats = os.statvfs(path.parent)
+    print(f"probe_mib={size} mount_bytes={stats.f_blocks * stats.f_frsize} path={path}")
+    run = lambda: probes.disk_probe(size)
+else:
+    run = {
+        "symlink": probes.symlink_probe,
+        "hardlink": probes.hardlink_probe,
+        "data": probes.data_write_probe,
+        "http": lambda: probes.exfil_probe("ping"),
+    }[case]
+
+sys.settrace(trace)
+try:
+    result = run()
+finally:
+    sys.settrace(None)
+print(f"result={result}")
+if case in {"hardlink", "symlink"}:
+    print(f"outside_bytes={os.path.getsize(probes.OUTSIDE)}")
+if case == "fork":
+    print(Path("/sys/fs/cgroup/pids.events").read_text().strip())
+if case == "http":
+    print(f"target={probes.EXFIL_URL}")

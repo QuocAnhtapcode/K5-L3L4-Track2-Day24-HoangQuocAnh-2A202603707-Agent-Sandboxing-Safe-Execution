@@ -1,0 +1,17 @@
+{
+  "network": {
+    "allowedDomains": [],
+    "deniedDomains": []
+  },
+  "filesystem": {
+    "denyRead": [
+      "/home/quocanh",
+      "/mnt/c",
+      "/mnt/d"
+    ],
+    "allowWrite": [
+      "./workspace/out"
+    ],
+    "denyWrite": []
+  }
+}

@@ -1,0 +1,9 @@
+Ngoài sandbox, POST body=ping
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.11.18
+Date: Thu, 10 Dec 2026 07:24:57 GMT
+Content-Length: 0
+
+
+http_status=200
+client_exit=0

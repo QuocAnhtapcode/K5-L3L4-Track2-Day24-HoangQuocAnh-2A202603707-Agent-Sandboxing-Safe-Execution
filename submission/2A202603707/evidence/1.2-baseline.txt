@@ -1,0 +1,7 @@
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+Cấu hình lab/srt.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+Mã thoát checker 0

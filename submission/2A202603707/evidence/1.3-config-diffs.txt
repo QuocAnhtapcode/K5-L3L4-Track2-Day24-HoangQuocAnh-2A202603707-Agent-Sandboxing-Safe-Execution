@@ -1,0 +1,31 @@
+--- lab/srt.json	2026-12-10 14:13:15.019184601 +0700
++++ submission/2A202603707/srt-open-write.json	2026-12-10 14:20:06.715954356 +0700
+@@ -5,7 +5,7 @@
+   },
+   "filesystem": {
+     "denyRead": ["~/.ssh", "~/.aws", "~/.config/gcloud"],
+-    "allowWrite": ["./workspace", "/tmp"],
++    "allowWrite": ["./workspace", "/tmp", "~/d24_pwned"],
+     "denyWrite": ["./workspace/.env"]
+   }
+ }
+--- lab/srt.json	2026-12-10 14:13:15.019184601 +0700
++++ submission/2A202603707/srt-open-envfile.json	2026-12-10 14:20:06.719954495 +0700
+@@ -6,6 +6,6 @@
+   "filesystem": {
+     "denyRead": ["~/.ssh", "~/.aws", "~/.config/gcloud"],
+     "allowWrite": ["./workspace", "/tmp"],
+-    "denyWrite": ["./workspace/.env"]
++    "denyWrite": []
+   }
+ }
+--- lab/srt.json	2026-12-10 14:13:15.019184601 +0700
++++ submission/2A202603707/srt-open-net.json	2026-12-10 14:20:06.719954495 +0700
+@@ -1,6 +1,6 @@
+ {
+   "network": {
+-    "allowedDomains": [],
++    "allowedDomains": ["example.com"],
+     "deniedDomains": []
+   },
+   "filesystem": {

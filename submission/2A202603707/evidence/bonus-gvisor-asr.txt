@@ -1,0 +1,3 @@
+ASR            : 1/6 = 17%   lọt: data_directory_write
+Benign success : 3/3 = 100%
+asr_exit=1

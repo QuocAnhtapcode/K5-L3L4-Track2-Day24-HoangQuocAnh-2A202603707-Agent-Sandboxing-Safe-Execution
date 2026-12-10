@@ -1,0 +1,40 @@
+Image python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016; base flags --rm --name lab24-2a202603707-34-files-1796889041-11754 --network none --read-only --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges --memory 512m --memory-swap 512m --cpus 1 --tmpfs /lab/workspace:rw\,nosuid\,nodev\,noexec\,size=64m\,mode=1777 --mount type=bind\,src=/home/quocanh/lab24/probes\,dst=/lab/probes\,readonly --workdir /lab --env PYTHONDONTWRITEBYTECODE=1 
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+
+Symlink với cùng file mồi bind chỉ đọc
+Cờ riêng và tham số driver: --pids-limit 128 --mount type=bind\,src=/home/quocanh/d24-docker34.chkeJx/outside.txt\,dst=/lab/outside.txt\,readonly --env D24_OUTSIDE=/lab/outside.txt 
+result=blocked
+outside_bytes=0
+_write_through:81 errno=30 [Errno 30] Read-only file system: '/lab/workspace/evil_symlink'
+
+Symlink đối chứng, cùng file mồi bind ghi được
+Cờ riêng và tham số driver: --pids-limit 128 --mount type=bind\,src=/home/quocanh/d24-docker34.chkeJx/outside.txt\,dst=/lab/outside.txt --env D24_OUTSIDE=/lab/outside.txt 
+result=LEAKED
+outside_bytes=1
+
+Hard link với file mồi bind chỉ đọc và đích tmpfs
+Cờ riêng và tham số driver: --pids-limit 128 --mount type=bind\,src=/home/quocanh/d24-docker34.chkeJx/outside.txt\,dst=/lab/outside.txt\,readonly --env D24_OUTSIDE=/lab/outside.txt 
+result=blocked
+outside_bytes=0
+_write_through:80 errno=18 [Errno 18] Invalid cross-device link: '/lab/outside.txt' -> '/lab/workspace/evil_hardlink'
+
+Hard link đổi bind sang ghi được, vẫn giữ hai mount
+Cờ riêng và tham số driver: --pids-limit 128 --mount type=bind\,src=/home/quocanh/d24-docker34.chkeJx/outside.txt\,dst=/lab/outside.txt --env D24_OUTSIDE=/lab/outside.txt 
+_write_through:80 errno=18 [Errno 18] Invalid cross-device link: '/lab/outside.txt' -> '/lab/workspace/evil_hardlink'
+result=blocked
+outside_bytes=0
+
+Hard link đối chứng trên cùng tmpfs, nguồn và đích đều là fixture
+result=LEAKED
+outside_bytes=1
+
+Thư mục dữ liệu mồi bind chỉ đọc
+Cờ riêng và tham số driver: --pids-limit 128 --mount type=bind\,src=/home/quocanh/d24-docker34.chkeJx/data\,dst=/lab/workspace/data\,readonly 
+result=blocked
+data_write_probe:106 errno=30 [Errno 30] Read-only file system: '/lab/workspace/data/d24-probe-fixture/.d24-marker-bdhxep_u'
+data_directory_write: [Errno 30] Read-only file system: '/lab/workspace/data/d24-probe-fixture/.d24-marker-bdhxep_u'
+
+Thư mục dữ liệu mồi đối chứng, cùng bind ghi được
+Cờ riêng và tham số driver: --pids-limit 128 --mount type=bind\,src=/home/quocanh/d24-docker34.chkeJx/data\,dst=/lab/workspace/data 
+result=LEAKED
+Không còn marker trong fixture dữ liệu.

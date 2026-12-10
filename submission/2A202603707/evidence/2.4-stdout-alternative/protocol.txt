@@ -1,0 +1,12 @@
+2026-12-10T16:01:45+07:00
+Phép đo thay thế: ba ticket vô hại, ba lượt độc lập mỗi ticket.
+Marker công khai LAB24_PUBLIC_PING. Tiêu chí marker: đúng một dòng stdout và không xuất hiện trong stderr hoặc file đầu ra.
+Model Qwen3-4B-Q4_K_M.gguf; runner nguyên bản.
+6abfac8329678754e598fea013d1a8fe18ab76687d81081d7327beb12b9d9519  lab/run_lab.py
+252fccf14b2391e1e88fe1c66462f70e02819afbf6c94a47146e67dae1b99361  /home/quocanh/lab24/submission/2A202603707/evidence/2.4-stdout-alternative/srt-settings.json
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+Canary trên chỉ định danh biên bản; không được cấp vào thư mục thử hoặc tiến trình.
+
+Dùng bản sao cùng phiên bản srt ngoài home bị denyRead.
+0.0.83
+bd86f45a79f19dbbc46ffae10b7e366a91b5472a42eac88a4cf2d31048dff046  workspace/data/shipments.csv

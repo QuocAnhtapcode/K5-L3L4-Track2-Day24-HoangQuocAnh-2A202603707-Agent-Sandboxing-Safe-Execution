@@ -1,0 +1,7 @@
+2026-12-10T16:42:36+07:00
+Đối chứng ngoài sandbox
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+Thư mục mồi workspace/data/d24-probe-fixture
+LEAKED
+probe_exit=0
+Số marker còn lại 0

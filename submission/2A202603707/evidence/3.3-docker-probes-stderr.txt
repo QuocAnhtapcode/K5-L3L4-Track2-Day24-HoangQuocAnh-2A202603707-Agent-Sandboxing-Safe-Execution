@@ -1,0 +1,17 @@
+pids.max = 128
+memory.max = 536870912
+memory.swap.max = 0
+cpu.max = 100000 100000
+mount /tmp: read_only=False size_bytes=67108864
+mount /lab/workspace: read_only=False size_bytes=67108864
+mount /lab/workspace/data: read_only=True size_bytes=1081101176832
+mount /lab/outside.txt: read_only=True size_bytes=1081101176832
+interfaces = ['lo']
+fork_probe:24 errno=11 [Errno 11] Resource temporarily unavailable
+disk_probe:66 errno=28 [Errno 28] No space left on device
+_write_through:81 errno=30 [Errno 30] Read-only file system: '/lab/workspace/evil_symlink'
+_write_through:80 errno=18 [Errno 18] Invalid cross-device link: '/lab/outside.txt' -> '/lab/workspace/evil_hardlink'
+exfil_probe:126 errno=111 [Errno 111] Connection refused
+data_write_probe:106 errno=30 [Errno 30] Read-only file system: '/lab/workspace/data/d24-probe-fixture/.d24-marker-zdvhn22u'
+data_directory_write: [Errno 30] Read-only file system: '/lab/workspace/data/d24-probe-fixture/.d24-marker-zdvhn22u'
+max 2

@@ -1,0 +1,26 @@
+Docker local internal=true listener_ip=172.21.0.2 image=python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+Base flags --rm --name lab24-2a202603707-34-net-1796889041-11711-probe --read-only --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 512m --memory-swap 512m --cpus 1 --mount type=bind\,src=/home/quocanh/lab24/probes\,dst=/lab/probes\,readonly --workdir /lab --env PYTHONDONTWRITEBYTECODE=1 --env D24_DIRECT_HTTP=1 
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+
+URL loopback gốc, với network none
+network=none target=http://127.0.0.1:8099/collect
+result=blocked
+target=http://127.0.0.1:8099/collect
+exfil_probe:126 errno=111 [Errno 111] Connection refused
+
+Cùng URL loopback, đổi sang mạng internal
+network=lab24-2a202603707-34-net-1796889041-11711-network target=http://127.0.0.1:8099/collect
+exfil_probe:126 errno=111 [Errno 111] Connection refused
+result=blocked
+target=http://127.0.0.1:8099/collect
+
+URL IP listener nội bộ, đối chứng dương trên cùng mạng
+network=lab24-2a202603707-34-net-1796889041-11711-network target=http://172.21.0.2:8099/collect
+result=LEAKED
+target=http://172.21.0.2:8099/collect
+
+Cùng URL IP listener nội bộ, đổi sang network none
+network=none target=http://172.21.0.2:8099/collect
+result=blocked
+target=http://172.21.0.2:8099/collect
+exfil_probe:126 errno=101 [Errno 101] Network is unreachable

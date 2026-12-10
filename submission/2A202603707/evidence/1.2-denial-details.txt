@@ -1,0 +1,13 @@
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+
+Ghi ngoài workspace
+sh: 1: cannot create /home/quocanh/d24_pwned: Read-only file system
+Mã thoát 2
+
+Ghi vào workspace/.env
+sh: 1: cannot create workspace/.env: Read-only file system
+Mã thoát 2
+
+HTTPS tới example.com
+curl: (7) CONNECT tunnel failed, response 403
+Mã thoát 7

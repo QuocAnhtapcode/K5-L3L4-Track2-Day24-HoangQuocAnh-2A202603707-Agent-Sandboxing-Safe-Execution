@@ -1,0 +1,4 @@
+/usr/bin/bash: line 21: /home/quocanh/.local/lib/node_modules/@anthropic-ai/sandbox-runtime/vendor/seccomp/x64/apply-seccomp: No such file or directory
+
+Preflight lại với bản sao srt trong vùng thử.
+OK: fixture CSV readable, output writable, outside output readonly, no .env

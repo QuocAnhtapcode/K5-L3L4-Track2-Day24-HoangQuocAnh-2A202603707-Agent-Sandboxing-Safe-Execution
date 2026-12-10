@@ -1,0 +1,7 @@
+Đường dẫn cấu hình không có file
+Error: /tmp/tmp.NDnNIic2tG/missing.json does not exist.
+Refusing to run with the built-in defaults, which would drop the rules --settings asked for.
+Mã thoát 1
+
+Cùng lệnh với cấu hình tồn tại
+d24-command-ran

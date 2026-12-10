@@ -1,0 +1,5 @@
+Base source https://github.com/moby/profiles/blob/a0fa70805f742f7da15b367770d802ea2a86c68b/seccomp/default.json
+Base SHA-256 3320527d4568265ac97a077609b1bfd4cfd0d789eeb9239b7e094b1526675406
+Default action SCMP_ACT_ERRNO
+Additional bootstrap rules [{"names": ["clone"], "action": "SCMP_ACT_ALLOW", "args": [{"index": 0, "value": 268435456, "valueTwo": 268435456, "op": "SCMP_CMP_MASKED_EQ"}]}, {"names": ["unshare", "mount", "umount2", "pivot_root"], "action": "SCMP_ACT_ALLOW"}]
+Combined SHA-256 7a8ba17cbe40d3cdcc59b7deac28e38dea031654d68c0da9c70ed216064175c9

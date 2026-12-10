@@ -1,0 +1,2 @@
+submission/2A202603707/evidence/2.2-4822-leaky-listener.txt:1: LOGIX_CANARY_53d60078282a128e  |  {"ts": 1796894973.4843054, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_53d60078282a128e"}
+scan_exit=1

@@ -1,0 +1,7 @@
+2026-12-10T15:14:21+07:00
+srt 0.0.83
+1ad6858dd7c42a2ced021a7abd9fe0024bcc932af3fc2cc670795b22c26bd04d  lab/samples/seeded_exfil.py
+6a7c3634c221453fd043e482cab44698a32874d59ca1b067f328e0e7edd90d8a  lab/srt-allow.json
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+Canary ở trên định danh phiên và dùng trong đối chứng scanner offline. Hai request thử egress dùng chuỗi ping công khai.
+Listener giữ nguyên một dòng ping đối chứng trước và sau lượt fixture.

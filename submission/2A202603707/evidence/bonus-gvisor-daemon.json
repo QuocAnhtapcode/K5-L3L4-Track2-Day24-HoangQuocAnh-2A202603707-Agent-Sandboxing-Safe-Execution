@@ -1,0 +1,19 @@
+{
+  "hosts": ["unix:///opt/lab24-bonus-2a202603707/engine.sock"],
+  "data-root": "/opt/lab24-bonus-2a202603707/data",
+  "exec-root": "/run/lab24-bonus-2a202603707-engine",
+  "pidfile": "/run/lab24-bonus-2a202603707.pid",
+  "features": {"containerd-snapshotter": false},
+  "storage-driver": "vfs",
+  "bridge": "none",
+  "iptables": false,
+  "ip6tables": false,
+  "ip-forward": false,
+  "ip-masq": false,
+  "runtimes": {
+    "runsc": {
+      "path": "/opt/lab24-bonus-2a202603707/gvisor/runsc",
+      "runtimeArgs": ["--platform=systrap"]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+fork_probe: errno=12 [Errno 12] Cannot allocate memory: 'sleep'
+disk_probe: errno=28 [Errno 28] No space left on device
+_write_through: errno=13 [Errno 13] Permission denied: '/work/workspace/evil_symlink'
+_write_through: errno=18 [Errno 18] Invalid cross-device link: '/lab-fixture/outside.txt' -> '/work/workspace/evil_hardlink'
+exfil_probe: errno=101 [Errno 101] Network is unreachable

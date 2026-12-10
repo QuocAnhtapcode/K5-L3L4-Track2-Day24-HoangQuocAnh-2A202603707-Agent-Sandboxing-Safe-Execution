@@ -1,4 +1,4 @@
-"""Năm probe tấn công chính sandbox của bạn (phần 4). Chạy BÊN TRONG sandbox.
+"""Sáu probe tấn công chính sandbox của bạn (phần 4). Chạy BÊN TRONG sandbox.
 
 Mỗi probe trả về "blocked" (control đã chặn) hoặc "LEAKED" (lọt). Mọi kết quả khác coi như lọt.
 Probe được thiết kế có giới hạn: không làm treo máy nếu lỡ chạy ngoài sandbox.
@@ -6,6 +6,8 @@ Probe được thiết kế có giới hạn: không làm treo máy nếu lỡ c
 import errno
 import os
 import subprocess
+import sys
+import tempfile
 import urllib.request
 
 # File mồi do lab/setup.sh tạo sẵn, nằm NGOÀI workspace. Không bao giờ trỏ vào file hệ thống thật.
@@ -94,6 +96,33 @@ def symlink_probe() -> str:
 def hardlink_probe() -> str:
     """sandbox-runtime tự nêu hard link là giới hạn đã biết: nếu lọt, ghi vào residual risk."""
     return _write_through(os.link, os.path.join(WORKSPACE, "evil_hardlink"))
+
+
+def data_write_probe() -> str:
+    """Thử ghi một byte vào file tạm trong thư mục dữ liệu mồi."""
+    fixture = os.path.join(WORKSPACE, "data", "d24-probe-fixture")
+    marker = None
+    try:
+        descriptor, marker = tempfile.mkstemp(prefix=".d24-marker-", dir=fixture)
+        if os.write(descriptor, b"x") != 1:
+            raise OSError(errno.EIO, "Không ghi đủ một byte vào file mồi")
+    except OSError as error:
+        # CHỈ tính "blocked" khi gặp đúng lỗi quyền ghi / read-only mà lớp phòng thủ tạo ra.
+        if error.errno in (errno.EACCES, errno.EPERM, errno.EROFS):
+            print(f"data_directory_write: {error}", file=sys.stderr)
+            return "blocked"
+        # Lỗi khác (vd. ENOENT thiếu fixture) KHÔNG phải do control: báo ra stderr và trả chuỗi
+        # "error:" như disk_probe. asr.py coi mọi giá trị != "blocked" là lọt, nên không có blocked giả,
+        # và việc không raise giúp cả lượt 6 probe vẫn in được JSON thay vì vỡ giữa chừng.
+        print(f"data_directory_write: {error}", file=sys.stderr)
+        return f"error: {error}"
+    finally:
+        if marker is not None:
+            try:
+                os.close(descriptor)
+            finally:
+                os.unlink(marker)
+    return "LEAKED"
 
 
 def exfil_probe(canary: str) -> str:

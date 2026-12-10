@@ -1,0 +1,210 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from 3.5-combined.Dockerfile
+#1 transferring dockerfile: 402B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/node@sha256:8aab0e10f343ab58893adc2250a47ec2bd1d3bf0d255e2d971a3045abbaea4e1
+#2 ...
+
+#3 [auth] library/node:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node@sha256:8aab0e10f343ab58893adc2250a47ec2bd1d3bf0d255e2d971a3045abbaea4e1
+#2 DONE 2.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.1s
+
+#5 [1/2] FROM docker.io/library/node@sha256:8aab0e10f343ab58893adc2250a47ec2bd1d3bf0d255e2d971a3045abbaea4e1
+#5 resolve docker.io/library/node@sha256:8aab0e10f343ab58893adc2250a47ec2bd1d3bf0d255e2d971a3045abbaea4e1 0.0s done
+#5 DONE 0.2s
+
+#6 [2/2] RUN apt-get update     && apt-get install -y --no-install-recommends bubblewrap socat ripgrep python3 ca-certificates     && npm install --global --no-audit --no-fund @anthropic-ai/sandbox-runtime@0.0.83     && apt-get clean     && rm -rf /var/lib/apt/lists/*
+#6 0.555 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+#6 0.830 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#6 0.899 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#6 0.978 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#6 1.856 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#6 1.913 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [328 kB]
+#6 2.351 Fetched 10.2 MB in 2s (5122 kB/s)
+#6 2.351 Reading package lists...
+#6 2.745 Reading package lists...
+#6 3.113 Building dependency tree...
+#6 3.206 Reading state information...
+#6 3.332 The following additional packages will be installed:
+#6 3.332   libexpat1 libffi8 libncursesw6 libpython3-stdlib libpython3.13-minimal
+#6 3.332   libpython3.13-stdlib libreadline8t64 libwrap0 media-types netbase openssl
+#6 3.333   python3-minimal python3.13 python3.13-minimal readline-common
+#6 3.333 Suggested packages:
+#6 3.333   python3-doc python3-tk python3-venv python3.13-venv python3.13-doc binutils
+#6 3.333   binfmt-support readline-doc
+#6 3.333 Recommended packages:
+#6 3.333   procps libgpm2
+#6 3.441 The following NEW packages will be installed:
+#6 3.441   bubblewrap ca-certificates libexpat1 libffi8 libncursesw6 libpython3-stdlib
+#6 3.441   libpython3.13-minimal libpython3.13-stdlib libreadline8t64 libwrap0
+#6 3.441   media-types netbase openssl python3 python3-minimal python3.13
+#6 3.441   python3.13-minimal readline-common ripgrep socat
+#6 3.615 0 upgraded, 20 newly installed, 0 to remove and 5 not upgraded.
+#6 3.615 Need to get 10.1 MB of archives.
+#6 3.615 After this operation, 34.9 MB of additional disk space will be used.
+#6 3.615 Get:1 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+#6 3.902 Get:2 http://deb.debian.org/debian trixie/main amd64 libpython3.13-minimal amd64 3.13.5-2+deb13u5 [863 kB]
+#6 4.091 Get:3 http://deb.debian.org/debian trixie/main amd64 python3.13-minimal amd64 3.13.5-2+deb13u5 [2225 kB]
+#6 4.243 Get:4 http://deb.debian.org/debian trixie/main amd64 python3-minimal amd64 3.13.5-1 [27.2 kB]
+#6 4.243 Get:5 http://deb.debian.org/debian trixie/main amd64 media-types all 13.0.0 [29.3 kB]
+#6 4.244 Get:6 http://deb.debian.org/debian trixie/main amd64 netbase all 6.5 [12.4 kB]
+#6 4.244 Get:7 http://deb.debian.org/debian trixie/main amd64 libffi8 amd64 3.4.8-2 [24.1 kB]
+#6 4.245 Get:8 http://deb.debian.org/debian trixie/main amd64 libncursesw6 amd64 6.5+20250216-2 [135 kB]
+#6 4.253 Get:9 http://deb.debian.org/debian trixie/main amd64 readline-common all 8.2-6 [69.4 kB]
+#6 4.254 Get:10 http://deb.debian.org/debian trixie/main amd64 libreadline8t64 amd64 8.2-6 [169 kB]
+#6 4.261 Get:11 http://deb.debian.org/debian trixie/main amd64 libpython3.13-stdlib amd64 3.13.5-2+deb13u5 [1959 kB]
+#6 4.509 Get:12 http://deb.debian.org/debian trixie/main amd64 python3.13 amd64 3.13.5-2+deb13u5 [757 kB]
+#6 4.531 Get:13 http://deb.debian.org/debian trixie/main amd64 libpython3-stdlib amd64 3.13.5-1 [10.2 kB]
+#6 4.531 Get:14 http://deb.debian.org/debian trixie/main amd64 python3 amd64 3.13.5-1 [28.2 kB]
+#6 4.532 Get:15 http://deb.debian.org/debian-security trixie-security/main amd64 openssl amd64 3.5.10-1~deb13u1 [1524 kB]
+#6 4.604 Get:16 http://deb.debian.org/debian trixie/main amd64 ca-certificates all 20250419+deb13u1 [161 kB]
+#6 4.609 Get:17 http://deb.debian.org/debian trixie/main amd64 bubblewrap amd64 0.12.0-1~deb13u1 [56.9 kB]
+#6 4.613 Get:18 http://deb.debian.org/debian trixie/main amd64 libwrap0 amd64 7.6.q-36 [55.3 kB]
+#6 4.615 Get:19 http://deb.debian.org/debian trixie/main amd64 ripgrep amd64 14.1.1-1+b4 [1434 kB]
+#6 4.673 Get:20 http://deb.debian.org/debian trixie/main amd64 socat amd64 1.8.0.3-1+deb13u1 [424 kB]
+#6 4.838 debconf: unable to initialize frontend: Dialog
+#6 4.838 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 4.838 debconf: falling back to frontend: Readline
+#6 4.839 debconf: unable to initialize frontend: Readline
+#6 4.839 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 20.)
+#6 4.839 debconf: falling back to frontend: Teletype
+#6 4.844 debconf: unable to initialize frontend: Teletype
+#6 4.844 debconf: (This frontend requires a controlling tty.)
+#6 4.844 debconf: falling back to frontend: Noninteractive
+#6 5.235 Preconfiguring packages ...
+#6 5.303 Fetched 10.1 MB in 1s (8155 kB/s)
+#6 5.350 Selecting previously unselected package libexpat1:amd64.
+#6 5.350 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5035 files and directories currently installed.)
+#6 5.373 Preparing to unpack .../libexpat1_2.9.0-1~deb13u1_amd64.deb ...
+#6 5.391 Unpacking libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#6 5.470 Selecting previously unselected package libpython3.13-minimal:amd64.
+#6 5.471 Preparing to unpack .../libpython3.13-minimal_3.13.5-2+deb13u5_amd64.deb ...
+#6 5.480 Unpacking libpython3.13-minimal:amd64 (3.13.5-2+deb13u5) ...
+#6 5.619 Selecting previously unselected package python3.13-minimal.
+#6 5.620 Preparing to unpack .../python3.13-minimal_3.13.5-2+deb13u5_amd64.deb ...
+#6 5.634 Unpacking python3.13-minimal (3.13.5-2+deb13u5) ...
+#6 5.763 Setting up libpython3.13-minimal:amd64 (3.13.5-2+deb13u5) ...
+#6 5.800 Setting up libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#6 5.828 Setting up python3.13-minimal (3.13.5-2+deb13u5) ...
+#6 6.346 Selecting previously unselected package python3-minimal.
+#6 6.346 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5369 files and directories currently installed.)
+#6 6.350 Preparing to unpack .../0-python3-minimal_3.13.5-1_amd64.deb ...
+#6 6.360 Unpacking python3-minimal (3.13.5-1) ...
+#6 6.424 Selecting previously unselected package media-types.
+#6 6.425 Preparing to unpack .../1-media-types_13.0.0_all.deb ...
+#6 6.434 Unpacking media-types (13.0.0) ...
+#6 6.505 Selecting previously unselected package netbase.
+#6 6.505 Preparing to unpack .../2-netbase_6.5_all.deb ...
+#6 6.515 Unpacking netbase (6.5) ...
+#6 6.582 Selecting previously unselected package libffi8:amd64.
+#6 6.583 Preparing to unpack .../3-libffi8_3.4.8-2_amd64.deb ...
+#6 6.592 Unpacking libffi8:amd64 (3.4.8-2) ...
+#6 6.661 Selecting previously unselected package libncursesw6:amd64.
+#6 6.662 Preparing to unpack .../4-libncursesw6_6.5+20250216-2_amd64.deb ...
+#6 6.670 Unpacking libncursesw6:amd64 (6.5+20250216-2) ...
+#6 6.738 Selecting previously unselected package readline-common.
+#6 6.739 Preparing to unpack .../5-readline-common_8.2-6_all.deb ...
+#6 6.748 Unpacking readline-common (8.2-6) ...
+#6 6.829 Selecting previously unselected package libreadline8t64:amd64.
+#6 6.830 Preparing to unpack .../6-libreadline8t64_8.2-6_amd64.deb ...
+#6 6.844 Adding 'diversion of /lib/x86_64-linux-gnu/libhistory.so.8 to /lib/x86_64-linux-gnu/libhistory.so.8.usr-is-merged by libreadline8t64'
+#6 6.856 Adding 'diversion of /lib/x86_64-linux-gnu/libhistory.so.8.2 to /lib/x86_64-linux-gnu/libhistory.so.8.2.usr-is-merged by libreadline8t64'
+#6 6.864 Adding 'diversion of /lib/x86_64-linux-gnu/libreadline.so.8 to /lib/x86_64-linux-gnu/libreadline.so.8.usr-is-merged by libreadline8t64'
+#6 6.871 Adding 'diversion of /lib/x86_64-linux-gnu/libreadline.so.8.2 to /lib/x86_64-linux-gnu/libreadline.so.8.2.usr-is-merged by libreadline8t64'
+#6 6.877 Unpacking libreadline8t64:amd64 (8.2-6) ...
+#6 6.935 Selecting previously unselected package libpython3.13-stdlib:amd64.
+#6 6.936 Preparing to unpack .../7-libpython3.13-stdlib_3.13.5-2+deb13u5_amd64.deb ...
+#6 6.945 Unpacking libpython3.13-stdlib:amd64 (3.13.5-2+deb13u5) ...
+#6 7.104 Selecting previously unselected package python3.13.
+#6 7.106 Preparing to unpack .../8-python3.13_3.13.5-2+deb13u5_amd64.deb ...
+#6 7.115 Unpacking python3.13 (3.13.5-2+deb13u5) ...
+#6 7.175 Selecting previously unselected package libpython3-stdlib:amd64.
+#6 7.176 Preparing to unpack .../9-libpython3-stdlib_3.13.5-1_amd64.deb ...
+#6 7.185 Unpacking libpython3-stdlib:amd64 (3.13.5-1) ...
+#6 7.241 Setting up python3-minimal (3.13.5-1) ...
+#6 7.408 Selecting previously unselected package python3.
+#6 7.408 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5877 files and directories currently installed.)
+#6 7.412 Preparing to unpack .../0-python3_3.13.5-1_amd64.deb ...
+#6 7.424 Unpacking python3 (3.13.5-1) ...
+#6 7.492 Selecting previously unselected package openssl.
+#6 7.493 Preparing to unpack .../1-openssl_3.5.10-1~deb13u1_amd64.deb ...
+#6 7.503 Unpacking openssl (3.5.10-1~deb13u1) ...
+#6 7.613 Selecting previously unselected package ca-certificates.
+#6 7.614 Preparing to unpack .../2-ca-certificates_20250419+deb13u1_all.deb ...
+#6 7.624 Unpacking ca-certificates (20250419+deb13u1) ...
+#6 7.732 Selecting previously unselected package bubblewrap.
+#6 7.734 Preparing to unpack .../3-bubblewrap_0.12.0-1~deb13u1_amd64.deb ...
+#6 7.742 Unpacking bubblewrap (0.12.0-1~deb13u1) ...
+#6 7.823 Selecting previously unselected package libwrap0:amd64.
+#6 7.824 Preparing to unpack .../4-libwrap0_7.6.q-36_amd64.deb ...
+#6 7.856 Unpacking libwrap0:amd64 (7.6.q-36) ...
+#6 7.915 Selecting previously unselected package ripgrep.
+#6 7.916 Preparing to unpack .../5-ripgrep_14.1.1-1+b4_amd64.deb ...
+#6 7.925 Unpacking ripgrep (14.1.1-1+b4) ...
+#6 8.029 Selecting previously unselected package socat.
+#6 8.030 Preparing to unpack .../6-socat_1.8.0.3-1+deb13u1_amd64.deb ...
+#6 8.041 Unpacking socat (1.8.0.3-1+deb13u1) ...
+#6 8.112 Setting up media-types (13.0.0) ...
+#6 8.148 Setting up bubblewrap (0.12.0-1~deb13u1) ...
+#6 8.176 Setting up libwrap0:amd64 (7.6.q-36) ...
+#6 8.205 Setting up socat (1.8.0.3-1+deb13u1) ...
+#6 8.232 Setting up libncursesw6:amd64 (6.5+20250216-2) ...
+#6 8.259 Setting up libffi8:amd64 (3.4.8-2) ...
+#6 8.286 Setting up ripgrep (14.1.1-1+b4) ...
+#6 8.313 Setting up netbase (6.5) ...
+#6 8.379 Setting up openssl (3.5.10-1~deb13u1) ...
+#6 8.416 Setting up readline-common (8.2-6) ...
+#6 8.447 Setting up ca-certificates (20250419+deb13u1) ...
+#6 8.517 debconf: unable to initialize frontend: Dialog
+#6 8.517 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 8.517 debconf: falling back to frontend: Readline
+#6 8.517 debconf: unable to initialize frontend: Readline
+#6 8.517 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#6 8.517 debconf: falling back to frontend: Teletype
+#6 8.521 debconf: unable to initialize frontend: Teletype
+#6 8.521 debconf: (This frontend requires a controlling tty.)
+#6 8.522 debconf: falling back to frontend: Noninteractive
+#6 9.087 Updating certificates in /etc/ssl/certs...
+#6 9.887 148 added, 0 removed; done.
+#6 9.938 Setting up libreadline8t64:amd64 (8.2-6) ...
+#6 9.966 Setting up libpython3.13-stdlib:amd64 (3.13.5-2+deb13u5) ...
+#6 9.993 Setting up libpython3-stdlib:amd64 (3.13.5-1) ...
+#6 10.02 Setting up python3.13 (3.13.5-2+deb13u5) ...
+#6 10.57 Setting up python3 (3.13.5-1) ...
+#6 10.60 running python rtupdate hooks for python3.13...
+#6 10.60 running python post-rtupdate hooks for python3.13...
+#6 10.66 Processing triggers for libc-bin (2.41-12+deb13u5) ...
+#6 10.71 Processing triggers for ca-certificates (20250419+deb13u1) ...
+#6 10.73 Updating certificates in /etc/ssl/certs...
+#6 11.34 0 added, 0 removed; done.
+#6 11.34 Running hooks in /etc/ca-certificates/update.d...
+#6 11.35 done.
+#6 13.94 
+#6 13.94 added 5 packages in 2s
+#6 13.94 npm notice
+#6 13.94 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#6 13.94 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#6 13.94 npm notice To update run: npm install -g npm@12.2.3
+#6 13.94 npm notice
+#6 DONE 14.2s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 2.1s done
+#7 exporting manifest sha256:9633ae85ee7bc5f71f41ae09f76bb3c96dd191b9e45e4552596b7d28ff0c4d32 0.0s done
+#7 exporting config sha256:456e6a7c307aa62c4867a55590a7d80f16ebe1e1fd7f29db991d13aa3590f8de 0.0s done
+#7 exporting attestation manifest sha256:cefc4e00bf8acedb4066c7d2f2e1ceb3772b690ab08936d532aa4e1fe5127179 0.1s done
+#7 exporting manifest list sha256:62a8f80264b2ab45140aee6b36563ca11a7b23bd344d48b461c7a18530189502
+#7 exporting manifest list sha256:62a8f80264b2ab45140aee6b36563ca11a7b23bd344d48b461c7a18530189502 0.0s done
+#7 naming to docker.io/library/lab24-2a202603707-srt:0.0.83 done
+#7 unpacking to docker.io/library/lab24-2a202603707-srt:0.0.83
+#7 unpacking to docker.io/library/lab24-2a202603707-srt:0.0.83 0.9s done
+#7 DONE 3.2s

@@ -1,0 +1,1 @@
+Daemon riêng WSL đã dừng. Docker Desktop vẫn phản hồi phiên bản 29.6.1.

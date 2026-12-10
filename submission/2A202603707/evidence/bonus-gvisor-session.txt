@@ -1,0 +1,11 @@
+2026-12-10T15:09:02+07:00
+runsc version release-20261207.2
+spec: 1.2.1
+Daemon 29.6.1 cgroup=2 OS=Ubuntu 26.04.1 LTS
+Image sha256:2e7c687f56183bbd148d86e89384525df64f79e7eab68cf946589c8daea145a4 user=1000:1000
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+URL đối chứng local http://172.21.0.2:8099/collect, body ping công khai.
+dmesg: docker run --rm --runtime=runsc --network none --cap-add SYSLOG python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 dmesg
+Runner /home/quocanh/lab24/sandbox/runner.py
+Docker flags --rm --runtime=runsc --network=none --read-only --tmpfs /tmp:rw,size=64m --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1
+Entry point /work/script.py copied from bonus-gvisor-probe-script.py

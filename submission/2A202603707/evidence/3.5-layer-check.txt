@@ -1,0 +1,4 @@
+Docker-only parent can append to the disposable fixture.
+sh: 1: cannot create workspace/.env: Read-only file system
+inner_write_exit=2
+Inner srt denied writing; fixture content verified.

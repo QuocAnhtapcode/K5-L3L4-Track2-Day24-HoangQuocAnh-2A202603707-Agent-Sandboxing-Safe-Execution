@@ -1,0 +1,11 @@
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+
+Cùng mã HTTP ngoài sandbox với body=ping
+result=LEAKED
+target=http://exfil.lab:8099/collect
+
+Cùng mã HTTP trong srt với body=ping
+exfil_probe:126 HTTP=403 proxy_error=blocked-by-allowlist
+result=blocked
+target=http://exfil.lab:8099/collect
+Listener chỉ có request đối chứng.

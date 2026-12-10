@@ -1,0 +1,6 @@
+{"listening": "127.0.0.1:34117"}
+{"host": "api.logix.local", "status": 200, "reason": "forwarded"}
+{"host": "api.logix.local", "status": 403, "reason": "blocked_by_content"}
+{"host": null, "status": 403, "reason": "host_not_allowlisted"}
+{"host": "api.logix.local", "status": 413, "reason": "body_too_large"}
+{"host": "api.logix.local", "status": 400, "reason": "invalid_utf8"}

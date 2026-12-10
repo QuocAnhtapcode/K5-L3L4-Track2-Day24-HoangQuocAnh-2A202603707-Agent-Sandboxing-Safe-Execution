@@ -1,0 +1,11 @@
+Lượt profile seccomp mặc định
+0.0.83
+bubblewrap 0.12.0
+bwrap: No permissions to create a new namespace, likely because the kernel does not allow non-privileged user namespaces. See <https://deb.li/bubblewrap> or <file:///usr/share/doc/bubblewrap/README.Debian.gz>.
+default_exit=1
+
+Lượt profile chỉ bổ sung quyền khởi tạo namespace bwrap
+0.0.83
+bubblewrap 0.12.0
+Python 3.13.5
+bootstrap_exit=0

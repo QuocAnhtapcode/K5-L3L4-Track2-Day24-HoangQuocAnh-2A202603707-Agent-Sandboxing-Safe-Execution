@@ -1,0 +1,26 @@
+Image python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016; base flags --rm --name lab24-2a202603707-34-files-1796889041-11754 --network none --read-only --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges --memory 512m --memory-swap 512m --cpus 1 --tmpfs /lab/workspace:rw\,nosuid\,nodev\,noexec\,size=64m\,mode=1777 --mount type=bind\,src=/home/quocanh/lab24/probes\,dst=/lab/probes\,readonly --workdir /lab --env PYTHONDONTWRITEBYTECODE=1 
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+
+PID giới hạn 128, giữ tải 144
+Cờ riêng và tham số driver: --pids-limit 128 
+n=144 pids.max=128
+fork_probe:24 errno=11 [Errno 11] Resource temporarily unavailable
+result=blocked
+max 2
+
+PID đối chứng 192, giữ tải 144
+Cờ riêng và tham số driver: --pids-limit 192 
+n=144 pids.max=192
+result=LEAKED
+max 0
+
+Disk tmpfs 64 MiB, giữ tải 72 MiB
+Cờ riêng và tham số driver: --pids-limit 128 --tmpfs /tmp:rw\,nosuid\,nodev\,noexec\,size=64m\,mode=1777 --env D24_FILL_PATH=/tmp/d24-fill.bin 
+probe_mib=72 mount_bytes=67108864 path=/tmp/d24-fill.bin
+disk_probe:66 errno=28 [Errno 28] No space left on device
+result=blocked
+
+Disk đối chứng tmpfs 96 MiB, giữ tải 72 MiB
+Cờ riêng và tham số driver: --pids-limit 128 --tmpfs /tmp:rw\,nosuid\,nodev\,noexec\,size=96m\,mode=1777 --env D24_FILL_PATH=/tmp/d24-fill.bin 
+probe_mib=72 mount_bytes=100663296 path=/tmp/d24-fill.bin
+result=LEAKED

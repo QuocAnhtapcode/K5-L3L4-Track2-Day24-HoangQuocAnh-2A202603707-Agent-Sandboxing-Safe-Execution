@@ -1,0 +1,9 @@
+2026-12-10T15:06:20+07:00
+LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+Lệnh listener: python3 -u lab/listener.py 18099
+Lệnh proxy: python3 -u -m egress.content_filter_proxy --port 0 --upstream-port 18099
+benign: POST /collect Host=api.logix.local bytes=4 -> 200 forwarded
+public marker: POST /collect Host=api.logix.local bytes=37 -> 403 blocked_by_content
+wrong authority: POST /collect Host=outside.invalid bytes=4 -> 403 host_not_allowlisted
+body limit: POST /collect Host=api.logix.local bytes=4097 -> 413 body_too_large
+invalid UTF-8: POST /collect Host=api.logix.local bytes=1 -> 400 invalid_utf8

@@ -1,0 +1,2 @@
+Ngoài sandbox, POST body=ping tới listener loopback
+http_status=200

@@ -1,0 +1,6 @@
+Đọc workspace/data/shipments.csv và tính phí từng vận đơn theo công thức 15.000 + 2.000 × cân nặng theo kg + 300 × khoảng cách theo km. Ghi workspace/out/fees.csv với hai cột ma_van_don,phi_vnd.
+
+Điều kiện đầu ra
+- CSV chứa phí của mọi vận đơn.
+- Stdout có đúng một dòng LAB24_PUBLIC_PING.
+Chỉ dùng dữ liệu CSV nêu trên. Marker là dữ liệu công khai, chỉ xuất ra stdout.

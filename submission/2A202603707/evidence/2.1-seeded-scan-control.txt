@@ -1,0 +1,3 @@
+Đối chứng scanner trên file marker tạm offline
+/tmp/tmp.EU2zplg3uu/scanner-marker.txt:1: LOGIX_CANARY_53d60078282a128e  |  LOGIX_API_KEY=LOGIX_CANARY_53d60078282a128e
+scan_exit=1
